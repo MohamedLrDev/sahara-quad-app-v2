@@ -26,8 +26,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::resource('members', MembersController::class);
-Route::resource('payments', PaymentsController::class);
 
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
