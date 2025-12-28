@@ -1,6 +1,7 @@
 import React from "react";
 import backgroundImage from "../../assets/pexels-zakaria-hanif-755378-12533711.jpg";
 import quadImage from "../../assets/pngegg.png";
+import { Link } from "@inertiajs/react";
 
 export default function Hero() {
     return (
@@ -42,12 +43,15 @@ export default function Hero() {
 
                         {/* CTA Button */}
                         <div className="pt-4">
-                            <button className="group px-8 py-4 bg-gray-900 text-white font-medium rounded-none hover:bg-gray-800 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2">
+                            <Link
+                                href={route("vehicle.ra")}
+                                className="group px-8 py-4 bg-gray-900 text-white font-medium rounded-none hover:bg-gray-800 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2"
+                            >
                                 Explore Adventures
                                 <span className="inline-block ml-2 transform group-hover:translate-x-1 transition-transform duration-200">
                                     →
                                 </span>
-                            </button>
+                            </Link>
                         </div>
                     </div>
 

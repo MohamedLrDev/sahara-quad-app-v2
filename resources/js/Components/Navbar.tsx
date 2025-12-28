@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Head, Link } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
 
 interface NavbarProps {
     auth: {
@@ -17,14 +17,14 @@ function Navbar({ auth }: NavbarProps) {
         <header className="sticky top-0 z-50 w-full bg-white border-b border-gray-200">
             <div className="mx-auto flex max-w-7xl min-w-80 items-center justify-between px-4 sm:px-6 md:px-8 lg:px-12 py-4 md:py-6">
                 {/* Logo */}
-                <div className="flex items-center">
+                <Link className="flex items-center" href={route("welcome")}>
                     <div className="text-xl sm:text-2xl md:text-3xl font-light text-gray-900 tracking-tight">
                         Sahara
                         <span className="font-normal text-gray-600 ml-1">
                             Adventures
                         </span>
                     </div>
-                </div>
+                </Link>
 
                 {/* Desktop Navigation */}
                 <nav className="hidden md:flex items-center space-x-8 lg:space-x-12">

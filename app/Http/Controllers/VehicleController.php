@@ -13,6 +13,8 @@ class VehicleController extends Controller
     public function index()
     {
         //
+        $vehicles = Vehicle::all();
+        return response()->json($vehicles);
     }
 
     /**
@@ -29,6 +31,17 @@ class VehicleController extends Controller
     public function store(Request $request)
     {
         //
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'type' => 'required|string|max:255',
+            'image_url' => 'nullable|url',
+            'price_per_hour' => 'required|numeric|min:0',
+            'description' => 'nullable|string',
+            'specs' => 'nullable|array',
+            'is_available' => 'boolean',
+        ]);
+        $vehicle = Vehicle::create($validated);
+        return response()->json($vehicle, 201);
     }
 
     /**
@@ -52,7 +65,17 @@ class VehicleController extends Controller
      */
     public function update(Request $request, Vehicle $vehicle)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'type' => 'required|string|max:255',
+            'image_url' => 'nullable|url',
+            'price_per_hour' => 'required|numeric|min:0',
+            'description' => 'nullable|string',
+            'specs' => 'nullable|array',
+            'is_available' => 'boolean',
+        ]);
+        $vehicle->update($validated);
+        return response()->json($vehicle);
     }
 
     /**
@@ -60,6 +83,7 @@ class VehicleController extends Controller
      */
     public function destroy(Vehicle $vehicle)
     {
-        //
+        $vehicle->delete();
+        return response()->json(null, 204); 
     }
 }

@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\MembersController;
 use App\Http\Controllers\PaymentsController;
-
+use App\Http\Controllers\VehicleController;
 Route::get('/', function () {
     return Inertia::render('Welcome', [
         'canLogin' => Route::has('login'),
@@ -14,7 +14,7 @@ Route::get('/', function () {
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);
-});
+})->name('welcome'); 
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
@@ -26,6 +26,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::get('/vehicle-r-a', function () {
+    return Inertia::render('VehicleRentalActivities'); // <- React component name
+})->name('vehicle.ra');
 
+Route::apiResource('vehicles', VehicleController::class);
 
 require __DIR__ . '/auth.php';

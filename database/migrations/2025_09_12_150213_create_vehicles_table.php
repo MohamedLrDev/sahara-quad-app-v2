@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('vehicles', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->enum('type', ['quad', 'buggie']);
+            $table->string('image_url')->nullable();
+            $table->decimal('price_per_hour', 8, 2);
+            $table->text('description')->nullable();
+            $table->json('specs')->nullable();
+            $table->boolean('is_available')->default(true);     
             $table->timestamps();
         });
     }

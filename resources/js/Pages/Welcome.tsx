@@ -7,6 +7,7 @@ import Categories from "@/Components/Categories";
 import Footer from "@/Components/Footer";
 import AboutSection from "@/Components/AboutSection";
 import VehicleShowcase from "@/Components/VehicleShowcase";
+import ThanksComponent from "@/Components/ThanksComponent";
 
 export default function Welcome({
     auth,
@@ -22,6 +23,7 @@ export default function Welcome({
             <Categories />
             <VehicleShowcase />
             <AboutSection />
+            {/* <ThanksComponent /> */}
             <Footer />
         </AppLayout>
     );
